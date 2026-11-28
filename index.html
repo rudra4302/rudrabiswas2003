@@ -2,953 +2,1530 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rudra Biswas | Portfolio</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg: #080b12;
-            --card: #101722;
-            --accent: #70f0c0;
-            --text: #f1f5f9;
-            --muted: #9ba8b7;
-            --border: rgba(255,255,255,0.09);
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1150px;
-            margin: auto;
-        }
-
-        /* NAVBAR */
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 0;
-        }
-
-        .logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-        }
-
-        .logo span {
-            color: var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            font-size: 14px;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-        }
-
-        .hero-content {
-            max-width: 750px;
-            padding: 80px 0;
-        }
-
-        .badge {
-            display: inline-block;
-            border: 1px solid rgba(112,240,192,0.3);
-            background: rgba(112,240,192,0.07);
-            color: var(--accent);
-            padding: 10px 16px;
-            border-radius: 30px;
-            font-size: 13px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(42px, 8vw, 85px);
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        h1 span {
-            color: var(--accent);
-        }
-
-        .hero p {
-            max-width: 620px;
-            color: var(--muted);
-            font-size: 17px;
-            line-height: 1.8;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 35px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 23px;
-            border-radius: 9px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: 0.3s;
-            display: inline-block;
-        }
-
-        .primary {
-            background: var(--accent);
-            color: #06120e;
-        }
-
-        .primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(112,240,192,0.2);
-        }
-
-        .secondary {
-            border: 1px solid var(--border);
-            color: white;
-        }
-
-        .secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .hero-glow {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: rgba(112,240,192,0.06);
-            filter: blur(120px);
-            border-radius: 50%;
-            right: -100px;
-            top: 100px;
-            z-index: -1;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 100px 0;
-        }
-
-        .section-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        .section-subtitle {
-            color: var(--muted);
-            margin-bottom: 45px;
-            line-height: 1.7;
-        }
-
-        /* ABOUT */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 30px;
-        }
-
-        .about-card, .info-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 35px;
-        }
-
-        .about-card p {
-            color: var(--muted);
-            line-height: 1.9;
-            margin-bottom: 15px;
-        }
-
-        .info-card h3 {
-            margin-bottom: 20px;
-        }
-
-        .info-item {
-            margin-bottom: 18px;
-        }
-
-        .info-item small {
-            color: var(--muted);
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .info-item strong {
-            font-size: 14px;
-        }
-
-        /* SKILLS */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .skill-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 25px;
-            border-radius: 15px;
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(112,240,192,0.5);
-        }
-
-        .skill-icon {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
-
-        .skill-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .skill-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        /* EDUCATION */
-
-        .education-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        .education-card h3 {
-            margin-bottom: 10px;
-        }
-
-        .education-card p {
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        .education-date {
-            color: var(--accent) !important;
-            font-size: 14px;
-            margin-bottom: 12px;
-        }
-
-        /* PROJECTS */
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .project-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 17px;
-            padding: 30px;
-            transition: 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-        }
-
-        .project-number {
-            color: var(--accent);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        .project-card h3 {
-            font-size: 21px;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: var(--muted);
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 20px;
-        }
-
-        .tag {
-            font-size: 12px;
-            color: var(--accent);
-            background: rgba(112,240,192,0.08);
-            padding: 7px 12px;
-            border-radius: 20px;
-        }
-
-        /* INTERESTS */
-
-        .interest-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .interest {
-            padding: 14px 20px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            border-radius: 30px;
-            color: var(--muted);
-            transition: 0.3s;
-        }
-
-        .interest:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* CONTACT */
-
-        .contact-box {
-            text-align: center;
-            padding: 60px 30px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            max-width: 550px;
-            margin: 20px auto 30px;
-            line-height: 1.8;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            padding: 30px 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        footer span {
-            color: var(--accent);
-        }
-
-        /* ANIMATION */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: all 0.8s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* MOBILE */
-
-        @media(max-width: 768px) {
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 11px;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                min-height: 75vh;
-            }
-
-            section {
-                padding: 70px 0;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-
-            .about-card, .info-card {
-                padding: 25px;
-            }
-        }
-
-        @media(max-width: 450px) {
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                gap: 9px;
-            }
-
-            .logo {
-                font-size: 19px;
-            }
-
-            .hero p {
-                font-size: 15px;
-            }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rudra Biswas | 3D Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080a10;
+    --bg2: #0d111b;
+    --card: rgba(255,255,255,0.045);
+    --text: #f5f7ff;
+    --muted: #9ba7b8;
+    --accent: #7cffe1;
+    --accent2: #8b7cff;
+    --border: rgba(255,255,255,0.10);
+    --nav: rgba(8,10,16,0.75);
+    --shadow: 0 25px 70px rgba(0,0,0,0.35);
+}
+
+body.light {
+    --bg: #f4f7fb;
+    --bg2: #eaf0f8;
+    --card: rgba(255,255,255,0.7);
+    --text: #111827;
+    --muted: #64748b;
+    --accent: #007f69;
+    --accent2: #6554d8;
+    --border: rgba(0,0,0,0.09);
+    --nav: rgba(244,247,251,0.82);
+    --shadow: 0 25px 70px rgba(30,40,70,0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background .4s, color .4s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 110px 0;
+    position: relative;
+}
+
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    margin-bottom: 15px;
+    letter-spacing: -2px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+.section-desc {
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 50px;
+}
+
+/* BACKGROUND */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .55;
+}
+
+main, nav, footer {
+    position: relative;
+    z-index: 1;
+}
+
+.bg-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: var(--accent2);
+    opacity: .07;
+    filter: blur(130px);
+    border-radius: 50%;
+    top: 15%;
+    left: 20%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    background: var(--nav);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 75px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.theme-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.theme-btn:hover {
+    transform: rotate(25deg) scale(1.1);
+    border-color: var(--accent);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-content {
+    padding: 50px 0;
+}
+
+.availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 50px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.green-dot {
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-subtitle {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+.typing-line {
+    margin-top: 18px;
+    font-size: 17px;
+    color: var(--accent);
+    min-height: 28px;
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #07120f;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(100,255,210,.2);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: var(--card);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* 3D CUBE */
+
+.cube-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    perspective: 1000px;
+}
+
+.cube-wrapper {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: cubeFloat 5s ease-in-out infinite;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-style: preserve-3d;
+    animation: cubeRotate 18s linear infinite;
+}
+
+.face {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(
+        135deg,
+        rgba(124,255,225,.14),
+        rgba(139,124,255,.12)
+    );
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 40px;
+    color: var(--accent);
+    box-shadow: inset 0 0 35px rgba(124,255,225,.06),
+                0 0 25px rgba(124,255,225,.08);
+}
+
+.front  { transform: translateZ(100px); }
+.back   { transform: rotateY(180deg) translateZ(100px); }
+.right  { transform: rotateY(90deg) translateZ(100px); }
+.left   { transform: rotateY(-90deg) translateZ(100px); }
+.top    { transform: rotateX(90deg) translateZ(100px); }
+.bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+.cube-orbit {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    transform: rotateX(65deg) rotateY(-20deg);
+    animation: orbit 12s linear infinite;
+}
+
+.cube-orbit2 {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px dashed var(--accent2);
+    opacity: .4;
+    border-radius: 50%;
+    transform: rotateY(65deg) rotateX(20deg);
+    animation: orbit 18s linear infinite reverse;
+}
+
+.cube-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--accent);
+    opacity: .12;
+    filter: blur(70px);
+    border-radius: 50%;
+}
+
+@keyframes cubeRotate {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes cubeFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-25px); }
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg) rotateX(65deg); }
+}
+
+/* GLASS CARDS */
+
+.glass-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    transform-style: preserve-3d;
+    transition: transform .15s ease, border .3s;
+}
+
+.glass-card:hover {
+    border-color: var(--accent);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 25px;
+}
+
+.about-card {
+    padding: 35px;
+}
+
+.about-card h3 {
+    font-size: 23px;
+    margin-bottom: 20px;
+    transform: translateZ(20px);
+}
+
+.about-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transform: translateZ(10px);
+}
+
+.stats {
+    display: grid;
+    gap: 15px;
+}
+
+.stat-card {
+    padding: 25px;
+}
+
+.stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 35px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 30px;
+    min-height: 210px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-card:before {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: var(--accent);
+    opacity: .06;
+    filter: blur(50px);
+    top: -30px;
+    right: -20px;
+}
+
+.skill-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    transform: translateZ(30px);
+}
+
+.skill-card h3 {
+    margin-bottom: 12px;
+    transform: translateZ(20px);
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    transform: translateZ(10px);
+}
+
+/* EDUCATION */
+
+.education-card {
+    padding: 35px;
+    position: relative;
+}
+
+.education-card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.education-card .highlight {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.project-icon {
+    font-size: 32px;
+}
+
+.project-num {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    transform: translateZ(25px);
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    transform: translateZ(15px);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.tag {
+    padding: 8px 12px;
+    background: rgba(124,255,225,.08);
+    color: var(--accent);
+    border: 1px solid rgba(124,255,225,.15);
+    border-radius: 50px;
+    font-size: 11px;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: var(--accent2);
+    opacity: .05;
+    filter: blur(80px);
+    bottom: -80px;
+    right: -80px;
+}
+
+/* INTERESTS */
+
+.interest-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.interest {
+    padding: 15px 22px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    transition: .3s;
+}
+
+.interest:hover {
+    transform: translateY(-5px) scale(1.04);
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(124,255,225,.08);
+}
+
+/* CONTACT */
+
+.contact-card {
+    text-align: center;
+    padding: 65px 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px,5vw,50px);
+    margin-bottom: 20px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--accent);
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s, transform .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 50px;
+    }
+
+    .cube-area {
+        min-height: 350px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .nav-inner {
+        min-height: 65px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links li:nth-child(2),
+    .nav-links li:nth-child(3) {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+    }
+
+    .cube-wrapper {
+        transform: scale(.75);
+    }
+
+    .cube-area {
+        min-height: 300px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .section-title {
+        letter-spacing: -1px;
+    }
+
+    .about-card,
+    .skill-card,
+    .project-card,
+    .education-card {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<canvas id="particles"></canvas>
+<div class="bg-glow"></div>
 
-    <div class="container">
-        <nav>
-            <a href="#" class="logo">Rudra<span>.</span></a>
+<!-- NAVBAR -->
 
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+<nav>
+    <div class="container nav-inner">
+
+        <a class="logo" href="#">
+            Rudra<span>.</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+            <li>
+                <button class="theme-btn" id="themeToggle"
+                        aria-label="Toggle theme">☀️</button>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero container" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="availability">
+            <span class="green-dot"></span>
+            Engineering Student · Exploring Technology
+        </div>
+
+        <h1>
+            Hello, I'm<br>
+            <span>Rudra Biswas.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Electronics & Communication Engineering student
+            passionate about technology, programming and
+            building innovative solutions.
+        </p>
+
+        <div class="typing-line">
+            <span id="typing"></span><span class="cursor">|</span>
+        </div>
+
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">
+                Explore Projects ↗
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Let's Connect
+            </a>
+        </div>
+
     </div>
 
-    <!-- HERO -->
+    <!-- 3D CUBE -->
 
-    <section class="hero container">
+    <div class="cube-area reveal">
 
-        <div class="hero-glow"></div>
+        <div class="cube-glow"></div>
+        <div class="cube-orbit"></div>
+        <div class="cube-orbit2"></div>
 
-        <div class="hero-content reveal">
+        <div class="cube-wrapper">
 
-            <div class="badge">
-                ✦ Electronics & Communication Engineering Student
+            <div class="cube">
+
+                <div class="face front">ECE</div>
+                <div class="face back">AI</div>
+                <div class="face right">⚡</div>
+                <div class="face left">IoT</div>
+                <div class="face top">DEV</div>
+                <div class="face bottom">ML</div>
+
             </div>
 
-            <h1>
-                Hi, I'm <span>Rudra</span><br>
-                Biswas.
-            </h1>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <h2 class="section-title reveal">
+        About <span>Me</span>
+    </h2>
+
+    <p class="section-desc reveal">
+        A curious engineering student exploring the future
+        of electronics and intelligent technology.
+    </p>
+
+    <div class="about-grid">
+
+        <div class="glass-card about-card reveal">
+
+            <h3>Who Am I?</h3>
 
             <p>
-                An aspiring engineer exploring the intersection of
-                Electronics, Artificial Intelligence, Programming and
-                emerging technologies. I love learning, building ideas
-                and solving real-world problems through technology.
+                I am Rudra Biswas, a B.Tech student in
+                Electronics and Communication Engineering
+                at Andhra University, Visakhapatnam.
             </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary">
-                    Explore My Work ↗
-                </a>
-
-                <a href="#contact" class="btn secondary">
-                    Contact Me
-                </a>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ABOUT -->
-
-    <section id="about">
-        <div class="container">
-
-            <h2 class="section-title reveal">
-                About <span>Me</span>
-            </h2>
-
-            <p class="section-subtitle reveal">
-                A curious mind with a passion for technology and innovation.
-            </p>
-
-            <div class="about-grid">
-
-                <div class="about-card reveal">
-
-                    <p>
-                        I am a B.Tech student in Electronics and
-                        Communication Engineering at Andhra University,
-                        Visakhapatnam, India.
-                    </p>
-
-                    <p>
-                        My academic journey has introduced me to
-                        electronics, signals and systems, communication
-                        engineering, programming and digital systems.
-                    </p>
-
-                    <p>
-                        Alongside my academic studies, I am exploring
-                        Python programming, Artificial Intelligence,
-                        Machine Learning, Data Analytics, Embedded
-                        Systems and IoT.
-                    </p>
-
-                    <p>
-                        My goal is to continuously improve my technical
-                        skills, work on meaningful projects and build
-                        innovative solutions that connect hardware
-                        and software.
-                    </p>
-
-                </div>
-
-                <div class="info-card reveal">
-
-                    <h3>Quick Information</h3>
-
-                    <div class="info-item">
-                        <small>Name</small>
-                        <strong>Rudra Biswas</strong>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Degree</small>
-                        <strong>B.Tech - ECE</strong>
-                    </div>
-
-                    <div class="info-item">
-                        <small>University</small>
-                        <strong>Andhra University</strong>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Location</small>
-                        <strong>Visakhapatnam, India</strong>
-                    </div>
-
-                    <div class="info-item">
-                        <small>Career Interests</small>
-                        <strong>AI/ML · Electronics · Embedded Systems</strong>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-
-    <section id="skills">
-        <div class="container">
-
-            <h2 class="section-title reveal">
-                My <span>Skills</span>
-            </h2>
-
-            <p class="section-subtitle reveal">
-                Technologies I have learned and am currently developing.
-            </p>
-
-            <div class="skills-grid">
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">🐍</div>
-                    <h3>Python</h3>
-                    <p>
-                        Programming fundamentals, functions,
-                        OOP, data structures and problem solving.
-                    </p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">📊</div>
-                    <h3>Data Analytics</h3>
-                    <p>
-                        Exploring NumPy, Pandas, data cleaning,
-                        data manipulation and visualization.
-                    </p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">🤖</div>
-                    <h3>AI & Machine Learning</h3>
-                    <p>
-                        Learning the foundations of AI, ML,
-                        mathematics and intelligent systems.
-                    </p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">⚡</div>
-                    <h3>Electronics</h3>
-                    <p>
-                        Analog electronics, digital electronics,
-                        communication systems and circuit fundamentals.
-                    </p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">💻</div>
-                    <h3>MATLAB</h3>
-                    <p>
-                        Signals, systems, signal processing,
-                        mathematical analysis and simulations.
-                    </p>
-                </div>
-
-                <div class="skill-card reveal">
-                    <div class="skill-icon">🔌</div>
-                    <h3>Verilog & Digital Design</h3>
-                    <p>
-                        Digital logic design, HDL programming,
-                        logic gates and FPGA fundamentals.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- EDUCATION -->
-
-    <section id="education">
-        <div class="container">
-
-            <h2 class="section-title reveal">
-                <span>Education</span>
-            </h2>
-
-            <p class="section-subtitle reveal">
-                My academic background.
-            </p>
-
-            <div class="education-card reveal">
-
-                <h3>Bachelor of Technology (B.Tech)</h3>
-
-                <p class="education-date">
-                    Undergraduate Engineering
-                </p>
-
-                <p>
-                    Electronics and Communication Engineering (ECE)
-                </p>
-
-                <p>
-                    Andhra University · Visakhapatnam, Andhra Pradesh, India
-                </p>
-
-                <p>
-                    Currently pursuing undergraduate studies with a
-                    focus on electronics, communication systems,
-                    programming and emerging technologies.
-                </p>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-
-    <section id="projects">
-        <div class="container">
-
-            <h2 class="section-title reveal">
-                Featured <span>Projects</span>
-            </h2>
-
-            <p class="section-subtitle reveal">
-                Projects I am exploring, planning or developing.
-            </p>
-
-            <div class="projects-grid">
-
-                <div class="project-card reveal">
-
-                    <div class="project-number">PROJECT 01</div>
-
-                    <h3>Smart Helmet Safety System</h3>
-
-                    <p>
-                        An IoT-based safety concept using sensors
-                        to detect accidents or abnormal movement
-                        and provide alerts for improved rider safety.
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">ESP32</span>
-                        <span class="tag">IoT</span>
-                        <span class="tag">Sensors</span>
-                        <span class="tag">Embedded Systems</span>
-                    </div>
-
-                </div>
-
-                <div class="project-card reveal">
-
-                    <div class="project-number">PROJECT 02</div>
-
-                    <h3>Smart Energy Saving System</h3>
-
-                    <p>
-                        A smart occupancy-based system concept
-                        that automatically controls electrical
-                        appliances to reduce unnecessary energy usage.
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">Automation</span>
-                        <span class="tag">Sensors</span>
-                        <span class="tag">Electronics</span>
-                        <span class="tag">IoT</span>
-                    </div>
-
-                </div>
-
-                <div class="project-card reveal">
-
-                    <div class="project-number">PROJECT 03</div>
-
-                    <h3>ESP32 Mini Quadcopter</h3>
-
-                    <p>
-                        Exploring the design of a mini drone using
-                        embedded systems, motor control, sensors
-                        and wireless communication.
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">ESP32</span>
-                        <span class="tag">Drone</span>
-                        <span class="tag">Embedded C</span>
-                        <span class="tag">Electronics</span>
-                    </div>
-
-                </div>
-
-                <div class="project-card reveal">
-
-                    <div class="project-number">PROJECT 04</div>
-
-                    <h3>Student Academic Management System</h3>
-
-                    <p>
-                        A proposed system for managing student
-                        attendance, assignment deadlines and academic
-                        records with automated notifications.
-                    </p>
-
-                    <div class="tags">
-                        <span class="tag">Python</span>
-                        <span class="tag">Automation</span>
-                        <span class="tag">Database</span>
-                        <span class="tag">Web Development</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- INTERESTS -->
-
-    <section id="interests">
-        <div class="container">
-
-            <h2 class="section-title reveal">
-                Areas of <span>Interest</span>
-            </h2>
-
-            <p class="section-subtitle reveal">
-                Technologies and fields I want to explore in depth.
-            </p>
-
-            <div class="interest-list reveal">
-
-                <div class="interest">Artificial Intelligence</div>
-                <div class="interest">Machine Learning</div>
-                <div class="interest">Data Analytics</div>
-                <div class="interest">VLSI Design</div>
-                <div class="interest">Embedded Systems</div>
-                <div class="interest">Internet of Things</div>
-                <div class="interest">Robotics</div>
-                <div class="interest">Signal Processing</div>
-                <div class="interest">Drone Technology</div>
-                <div class="interest">Electronics</div>
-
-            </div>
-
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-
-    <section id="contact">
-        <div class="container">
-
-            <div class="contact-box reveal">
-
-                <h2 class="section-title">
-                    Let's <span>Connect</span>
-                </h2>
-
-                <p>
-                    I am always open to learning opportunities,
-                    collaboration, interesting projects and
-                    connecting with people passionate about technology.
-                </p>
-
-                <div class="contact-links">
-
-                    <!-- Replace email below -->
-                    <a href="mailto:YOUR_EMAIL@gmail.com"
-                       class="btn primary">
-                        ✉ Email Me
-                    </a>
-
-                    <!-- Replace LinkedIn URL -->
-                    <a href="https://www.linkedin.com/"
-                       target="_blank"
-                       class="btn secondary">
-                        LinkedIn ↗
-                    </a>
-
-                    <!-- Replace GitHub URL -->
-                    <a href="https://github.com/"
-                       target="_blank"
-                       class="btn secondary">
-                        GitHub ↗
-                    </a>
-
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-
-    <footer>
-        <div class="container">
 
             <p>
-                Designed & Built by <span>Rudra Biswas</span>
+                My interests include electronics, programming,
+                artificial intelligence, machine learning,
+                embedded systems and data analytics.
             </p>
 
-            <p style="margin-top:10px;">
-                © 2026 · Learning, Building & Growing.
+            <p>
+                I enjoy learning how hardware and software
+                work together, experimenting with ideas and
+                developing skills that can help solve
+                real-world problems.
+            </p>
+
+            <p>
+                I am currently building my technical foundation
+                and working towards becoming an engineer who
+                can develop practical and innovative technology.
             </p>
 
         </div>
-    </footer>
 
-    <!-- ANIMATION SCRIPT -->
+        <div class="stats">
 
-    <script>
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number">ECE</div>
+                <p>Engineering Discipline</p>
+            </div>
 
-        const observer = new IntersectionObserver((entries) => {
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number">AI + HW</div>
+                <p>Areas I'm Exploring</p>
+            </div>
 
-            entries.forEach(entry => {
+            <div class="glass-card stat-card reveal">
+                <div class="stat-number">∞</div>
+                <p>Curiosity & Learning</p>
+            </div>
 
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-                }
+        </div>
 
-            });
+    </div>
 
-        }, {
-            threshold: 0.1
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <h2 class="section-title reveal">
+        Technical <span>Skills</span>
+    </h2>
+
+    <p class="section-desc reveal">
+        My technical foundation and the tools I am learning.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">🐍</div>
+            <h3>Python Programming</h3>
+            <p>
+                Fundamentals, functions, OOP, collections,
+                modules and problem-solving.
+            </p>
+        </div>
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">📊</div>
+            <h3>Data Analytics</h3>
+            <p>
+                NumPy, Pandas, data cleaning, data
+                manipulation and visualization.
+            </p>
+        </div>
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">🤖</div>
+            <h3>AI & Machine Learning</h3>
+            <p>
+                Exploring ML fundamentals, data,
+                algorithms and intelligent applications.
+            </p>
+        </div>
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">⚡</div>
+            <h3>Electronics</h3>
+            <p>
+                Analog and digital electronics,
+                communication and circuit fundamentals.
+            </p>
+        </div>
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">📡</div>
+            <h3>MATLAB</h3>
+            <p>
+                Signals and systems, mathematical
+                computations and signal analysis.
+            </p>
+        </div>
+
+        <div class="glass-card skill-card reveal">
+            <div class="skill-icon">💻</div>
+            <h3>Verilog</h3>
+            <p>
+                Digital logic design, HDL coding,
+                logic gates and FPGA concepts.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+    <h2 class="section-title reveal">
+        My <span>Education</span>
+    </h2>
+
+    <p class="section-desc reveal">
+        My academic journey in engineering.
+    </p>
+
+    <div class="glass-card education-card reveal">
+
+        <h3>Bachelor of Technology</h3>
+
+        <p class="highlight">
+            Electronics & Communication Engineering
+        </p>
+
+        <p>
+            Andhra University
+        </p>
+
+        <p>
+            Visakhapatnam, Andhra Pradesh, India
+        </p>
+
+        <p style="margin-top:15px">
+            Currently pursuing my undergraduate engineering
+            degree and studying electronics, signals and
+            systems, communication engineering, programming
+            and digital technology.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <h2 class="section-title reveal">
+        Featured <span>Projects</span>
+    </h2>
+
+    <p class="section-desc reveal">
+        Engineering concepts and project ideas I am
+        exploring and developing.
+    </p>
+
+    <div class="projects-grid">
+
+        <div class="glass-card project-card reveal">
+
+            <div class="project-top">
+                <span class="project-icon">🪖</span>
+                <span class="project-num">01 / CONCEPT</span>
+            </div>
+
+            <h3>Smart Helmet System</h3>
+
+            <p>
+                An intelligent safety system concept using
+                sensors and a microcontroller to detect
+                abnormal motion and generate alerts.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">IoT</span>
+                <span class="tag">Sensors</span>
+            </div>
+
+        </div>
+
+        <div class="glass-card project-card reveal">
+
+            <div class="project-top">
+                <span class="project-icon">🏠</span>
+                <span class="project-num">02 / CONCEPT</span>
+            </div>
+
+            <h3>Smart Energy Management</h3>
+
+            <p>
+                An occupancy-based automation concept
+                designed to control electrical devices
+                and reduce unnecessary energy consumption.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Automation</span>
+                <span class="tag">Electronics</span>
+                <span class="tag">IoT</span>
+            </div>
+
+        </div>
+
+        <div class="glass-card project-card reveal">
+
+            <div class="project-top">
+                <span class="project-icon">🚁</span>
+                <span class="project-num">03 / EXPLORATION</span>
+            </div>
+
+            <h3>ESP32 Mini Quadcopter</h3>
+
+            <p>
+                Exploring a compact drone design involving
+                wireless control, motor driving, sensors
+                and embedded systems.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Embedded Systems</span>
+                <span class="tag">Drone</span>
+            </div>
+
+        </div>
+
+        <div class="glass-card project-card reveal">
+
+            <div class="project-top">
+                <span class="project-icon">📚</span>
+                <span class="project-num">04 / CONCEPT</span>
+            </div>
+
+            <h3>Student Academic Dashboard</h3>
+
+            <p>
+                A proposed digital platform to manage
+                attendance, assignments, academic progress
+                and student notifications.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Web</span>
+                <span class="tag">Automation</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- INTERESTS -->
+
+<section id="interests">
+<div class="container">
+
+    <h2 class="section-title reveal">
+        My <span>Interests</span>
+    </h2>
+
+    <p class="section-desc reveal">
+        Fields of technology I want to explore and
+        grow my expertise in.
+    </p>
+
+    <div class="interest-grid reveal">
+
+        <div class="interest">Artificial Intelligence</div>
+        <div class="interest">Machine Learning</div>
+        <div class="interest">Data Analytics</div>
+        <div class="interest">VLSI</div>
+        <div class="interest">Embedded Systems</div>
+        <div class="interest">IoT</div>
+        <div class="interest">Robotics</div>
+        <div class="interest">Signal Processing</div>
+        <div class="interest">Drone Technology</div>
+        <div class="interest">Electronics</div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="glass-card contact-card reveal">
+
+        <h2>
+            Let's Build Something<br>
+            <span style="color:var(--accent)">Amazing.</span>
+        </h2>
+
+        <p>
+            Interested in technology, projects,
+            collaboration or learning together?
+            Feel free to connect with me.
+        </p>
+
+        <div class="contact-buttons">
+
+            <a href="mailto:YOUR_EMAIL@gmail.com"
+               class="btn btn-primary">
+                ✉ Email Me
+            </a>
+
+            <a href="https://linkedin.com/in/YOUR_USERNAME"
+               target="_blank"
+               class="btn btn-outline">
+                LinkedIn ↗
+            </a>
+
+            <a href="https://github.com/YOUR_USERNAME"
+               target="_blank"
+               class="btn btn-outline">
+                GitHub ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    Designed & Developed by
+    <span>Rudra Biswas</span>
+
+    <p style="margin-top:10px">
+        © 2026 · Built with curiosity and creativity.
+    </p>
+
+</div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* DARK / LIGHT MODE */
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if(savedTheme === "light") {
+    document.body.classList.add("light");
+    themeToggle.textContent = "🌙";
+} else {
+    themeToggle.textContent = "☀️";
+}
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light");
+
+    const isLight = document.body.classList.contains("light");
+
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isLight ? "light" : "dark"
+    );
+
+});
+
+/* TYPING ANIMATION */
+
+const words = [
+    "Electronics Engineer in Progress.",
+    "Exploring Artificial Intelligence.",
+    "Learning Machine Learning.",
+    "Building with Python.",
+    "Exploring Embedded Systems.",
+    "Turning Ideas into Technology."
+];
+
+const typingElement = document.getElementById("typing");
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const currentWord = words[wordIndex];
+
+    if(!deleting) {
+
+        typingElement.textContent =
+            currentWord.substring(0, charIndex + 1);
+
+        charIndex++;
+
+        if(charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1500);
+            return;
+        }
+
+    } else {
+
+        typingElement.textContent =
+            currentWord.substring(0, charIndex - 1);
+
+        charIndex--;
+
+        if(charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 80);
+
+}
+
+typeEffect();
+
+/* SCROLL ANIMATION */
+
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+                entry.target.classList.add("show");
+                revealObserver.unobserve(entry.target);
+            }
+
         });
 
-        document.querySelectorAll(".reveal").forEach(element => {
-            observer.observe(element);
+    },
+    { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach(el => {
+    revealObserver.observe(el);
+});
+
+/* 3D CARD TILT */
+
+const cards = document.querySelectorAll(".glass-card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mousemove", (e) => {
+
+        if(window.innerWidth < 768) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (centerY - y) / 18;
+        const rotateY = (x - centerX) / 18;
+
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+            "perspective(900px) rotateX(0deg) rotateY(0deg)";
+
+    });
+
+});
+
+/* PARTICLE BACKGROUND */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    createParticles();
+
+}
+
+function createParticles() {
+
+    particles = [];
+
+    const count = Math.min(
+        90,
+        Math.floor(window.innerWidth / 14)
+    );
+
+    for(let i = 0; i < count; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+
+            size: Math.random() * 2 + 0.5,
+
+            speedX: (Math.random() - 0.5) * 0.35,
+            speedY: (Math.random() - 0.5) * 0.35
+
         });
 
-    </script>
+    }
+
+}
+
+function drawParticles() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    const isLight = document.body.classList.contains("light");
+
+    const particleColor = isLight
+        ? "rgba(0,120,100,0.45)"
+        : "rgba(124,255,225,0.5)";
+
+    particles.forEach((p,index) => {
+
+        p.x += p.speedX;
+        p.y += p.speedY;
+
+        if(p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+        if(p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle = particleColor;
+        ctx.fill();
+
+        for(let j = index + 1; j < particles.length; j++) {
+
+            const p2 = particles[j];
+
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+
+            const distance = Math.sqrt(dx*dx + dy*dy);
+
+            if(distance < 110) {
+
+                ctx.beginPath();
+                ctx.moveTo(p.x,p.y);
+                ctx.lineTo(p2.x,p2.y);
+
+                ctx.strokeStyle = isLight
+                    ? `rgba(0,120,100,${0.10 * (1-distance/110)})`
+                    : `rgba(124,255,225,${0.12 * (1-distance/110)})`;
+
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+
+            }
+
+        }
+
+    });
+
+    requestAnimationFrame(drawParticles);
+
+}
+
+resizeCanvas();
+drawParticles();
+
+window.addEventListener("resize", resizeCanvas);
+
+/* CUBE MOUSE INTERACTION */
+
+const cubeArea = document.querySelector(".cube-area");
+const cube = document.querySelector(".cube-wrapper");
+
+cubeArea.addEventListener("mousemove", (e) => {
+
+    if(window.innerWidth < 768) return;
+
+    const rect = cubeArea.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    cube.style.animationPlayState = "paused";
+
+    cube.style.transform =
+        `translateY(-10px) rotateX(${(0.5-y)*25}deg) rotateY(${(x-0.5)*25}deg)`;
+
+});
+
+cubeArea.addEventListener("mouseleave", () => {
+
+    cube.style.animationPlayState = "running";
+    cube.style.transform = "";
+
+});
+
+</script>
 
 </body>
 </html>
